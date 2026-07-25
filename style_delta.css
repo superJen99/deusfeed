@@ -1,0 +1,430 @@
+/* Deusfeed Chat UI Styles */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #E0E8F0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+.focus-mode {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #A6C6DA;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.focus-mode:hover {
+    background: #5A92A5;
+    color: white;
+}
+
+/* Fix chat input positioning */
+.chat-input-container {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 1%;
+    border-radius: 10px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+    margin-top: auto;
+    width: 100%;
+}
+.threads {
+    display: flex;
+    flex-direction: column;
+    padding: 1%;
+    background: #F1F1F1;
+	border: 1px solid #A6C6DA;
+    border-radius: 8px;
+    position: relative;
+}
+/* Threaded Messages Container */
+.thread-container {
+    display: flex;
+    flex-direction: column;
+    padding: 1%;
+    background: #F1F1F1;
+    border-radius: 8px;
+	margin-top: 10px;
+}
+
+/* Individual Threaded Message */
+.thread-message {
+    padding: 1%;
+    margin: 5px 0;
+    background: #D9E0E8;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Nested Replies */
+.thread-reply {
+    margin-left: 20px;
+    background: #E8F1FA;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* Expand/Collapse Button */
+.thread-toggle {
+    font-size: 12px;
+    color: #5A92A5;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.thread-toggle:hover {
+    text-decoration: underline;
+}
+
+
+/* Ensure input field stays aligned */
+.chat-input {
+    padding: 1%;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    background-color: #F8F9FA;
+    outline: none;
+    color: #333;
+}
+
+/* Adjust the chat container to ensure proper layout */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    padding: 1%;
+    position: relative;
+   /* Keep it above the background */
+}
+
+/* Fix agent list positioning */
+.agent-list {
+    display: flex;
+    flex-direction: column;
+    background: #D9E0E8;
+    padding: 1%;
+    border-radius: 8px;
+    margin-top: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.agent-list h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+
+/* Fix overall layout */
+.main-container {
+    display: flex;
+	padding: 1%;
+    position: relative; /* Keeps elements aligned correctly */
+}
+
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #A6C6DA;
+    padding: 10px 20px;
+    position: relative;
+}
+
+.top-bar .title {
+    font-size: 20px;
+    font-weight: bold;
+    color: black;
+}
+
+.nav-item {
+    display: inline-block;
+    padding: 1%;
+    color: black;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-radius: 5px;
+}
+
+.nav-item:hover {
+    background-color: #88B0C3;
+    color: white;
+}
+
+.nav-item.active {
+    background-color: #5A92A5;
+    color: white;
+}
+
+.sidebar {
+     /* Sidebar width */
+    position: relative;
+    width: 9%; /* Slightly wider */
+	height: 15%;
+    background-color: #A6C6DA;
+    padding: 1%;
+	margin-left: -1%;
+    color: black;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+}
+.sidebar-dropdown {
+    display: none;
+    position: absolute;
+    left: 100%;
+	top: 3%;
+    background-color: #BFD8EF;
+    padding: 1%;
+    border-radius: 5px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+	z-index: 3;
+}
+
+.sidebar-item:hover > .sidebar-dropdown {
+    display: block;
+}
+
+.sidebar-dropdown ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-dropdown ul li {
+    padding: 8px 10px;
+    cursor: pointer;
+    display: block;
+    position: relative;
+}
+
+.sidebar-dropdown ul li:hover {
+    background-color: #A6C6DA;
+}
+.sidebar ul li::before {
+    content: "📌"; /* Example default icon */
+    margin-right: 8px;
+}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    padding: 1%;
+    min-height: 500px;
+    position: relative; /* Keep it above the background */
+}
+
+
+
+.chat-bubble {
+    padding: 1%;
+    margin: 8px;
+    border-radius: 15px;
+    display: inline-block;
+    word-wrap: break-word;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.chat-bubble.user {
+    align-self: flex-end;
+    background-color: #D1E7DD;
+}
+
+.chat-bubble.developer {
+    align-self: flex-start;
+    background-color: #0025A0;
+    color: white;
+}
+
+.chat-bubble.observer {
+    background-color: #FFEB99;
+    align-self: flex-start;
+    color: black;
+}
+
+.chat-bubble.agent {
+    background-color: #BFD8EF;
+    border-left: 4px solid #5A92A5; /* Distinct left border */
+    align-self: flex-start;
+    position: relative;
+}
+
+/* Agent Name Tag */
+.agent-name {
+    font-weight: bold;
+    color: #0025A0;
+    cursor: pointer;
+}
+
+/* Fix agent-side chat positioning */
+.agent-side-chat {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: white;
+    border-radius: 5px;
+    padding: 10px;
+    min-width: 200px;
+    max-width: 300px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+}
+
+/* Show agent chat only when hovered */
+.agent-name:hover + .agent-side-chat {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Fix emoji button behavior */
+.feedback-emojis {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.feedback-emojis button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.feedback-emojis button:hover {
+    transform: scale(1.1);
+}
+
+.chat-input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    background-color: #F8F9FA; /* Lighter background for contrast */
+    outline: none;
+    color: #333;
+}
+
+.ai-canvas {
+	display: flex;
+    flex: 1;
+	margin-left: 1%;
+	flex-direction: column;
+    background-color: #D9E0E8;
+    padding: 1%;
+    border-radius: 8px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
+    align-self: flex-start;
+    transform: none !important; /* Prevents depth movement */
+    perspective: none !important; /* Stops any 3D effect */
+}
+
+
+.participant-bar {
+	display: flex;
+	justify-content: space-between;
+    position: relative;
+    background-color: #A6C6DA;
+    padding: 1%;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    box-sizing: border-box;
+}
+
+
+.participant-bar span,
+.participant-bar select,
+.participant-bar button {
+    display: flex;
+    align-items: center;
+}
+
+.participant-bar select {
+    background: none;
+    border: none;
+    font-size: 14px;
+    padding: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.participant-bar select:hover {
+    background-color: #BFD8EF;
+}
+
+.super-chat {
+    background-color: #FFD700;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.super-chat:hover {
+    background-color: #FFC107;
+}
+/* Content Wrapper */
+
+.content-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    
+    /* 🔥 Fix Layout Issues */
+    flex-grow: 1; /* Ensures dynamic resizing works */
+    flex-shrink: 1;
+    
+    /* 🔥 Fix Overflow Issues */
+    overflow-x: auto; /* Instead of hidden */
+    overflow-y: hidden;
+}
+
+/* Left Section (Sidebar, Chat, etc.) */
+.content-wrapper .left-section {
+    flex-grow: 0; /* Add this */
+    flex-shrink: 0; /* Add this */
+    min-width: 50%;
+    transition: flex-basis 0.2s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Right Section (AI Canvas, Metadata, etc.) */
+.content-wrapper .right-section {
+	flex: 2;
+    display: flex;
+	padding: 1%;
+	margin-left: 1%;
+    flex-direction: column;
+    min-width: 250px;
+    max-width: 60%;
+    flex-basis: 30%;
+    overflow: auto;
+    cursor: ew-resize;
+    flex-grow: 0 !important;
+    transition: flex-basis 0.2s ease-in-out; /* Smooth adjustment */
+}
